@@ -7,12 +7,12 @@ export const faqs = [
   {
     question: "¿Necesito tener dominio?",
     answer:
-      "No. Si todavía no tienes dominio, te asesoramos para elegirlo y configurarlo correctamente.",
+      "No. Si todavía no tienes dominio, te asesoramos para elegirlo y configurarlo. El dominio se contrata aparte y su costo depende de la extensión.",
   },
   {
     question: "¿Ustedes me ayudan con el hosting?",
     answer:
-      "Sí. Te orientamos para elegir una opción adecuada según el tipo de página y presupuesto.",
+      "Sí. Te orientamos para elegir una opción adecuada según el tipo de página y presupuesto. El hosting se contrata por separado del desarrollo y se cobra según el proveedor y el plan elegido.",
   },
   {
     question: "¿Cuánto tarda una página web?",
@@ -37,6 +37,6 @@ export const faqs = [
   {
     question: "¿La página queda lista para Google?",
     answer:
-      "Incluimos SEO básico, buena estructura de encabezados, meta title, meta description, rendimiento optimizado y contenido claro.",
+      "Sí. Los tres planes incluyen SEO avanzado: estructura de encabezados, meta title, meta description y contenido claro.",
   },
 ];

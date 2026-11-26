@@ -11,3 +11,6 @@ dist-ssr/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Documento de propuesta local: no se versiona ni se publica
+/Skyware_propuesta_integral.pdf
