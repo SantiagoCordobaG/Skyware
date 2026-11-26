@@ -95,3 +95,25 @@
 - `git fetch origin`0 y `git rev-list --left-right --count HEAD...origin/main` → `0 0` antes del commit; no cambios remotos por integrar en ese momento.
 - R23 autoriza commit+push normal del alcance del encargo, incluyendo licencias y notas .ai; no subir builds/dependencias/logs ni usar force.
 - Publicar solo tras cerrar la auditoría sticky/foco pendiente y revisar staging real. Director ejecuta publicación, dev no hace commit/push.
+
+## 2026-11-26 — Páginas internas solicitadas
+- La petición del usuario sustituye el alcance anterior del plan: mover Servicios y Planes, Proceso y Proyectos, y Preguntas y Contacto a páginas independientes. No se agregará todavía información de equipo.
+- Se mantienen Inicio y el CTA de WhatsApp en su función actual, aparte de los tres destinos. Se adopta Vite multipágina sin dependencias nuevas, con rutas de directorio `/servicios/`, `/proyectos/` y `/Nosotros/`; la caja de la última conserva la URL indicada.
+- No hay autorización nueva de publicación; la autorización de la entrada anterior correspondió al encargo previo.
+
+## 2026-11-26 — Retirar el bloque de problema y solución de Inicio
+- El usuario pide quitar los dos bloques de `ProblemSolution` («El problema» y «La solución Skyware») íntegros de la portada. Se actualiza R2: no trasladarlos a otra página ni alterar por ese motivo secciones restantes; basta dejar de montar el componente.
+
+## 2026-11-26 — Acceso directo sin barra
+- La URL solicitada literalmente fue `/Nosotros`. El preview nativo de Vite MPA responde 404 sin barra final; se admite la variante sin barra en Vite dev y preview, mediante redirección a la canónica con barra. En un hosting estático, la redirección la proporciona el servidor.
+
+## 2026-11-26 — Restaurar la portada salvo los dos bloques señalados
+- Las capturas del usuario precisan que Inicio debe volver a tener las secciones de la portada anterior, excepto `ProblemSolution` y `TrustAndAISection`. Se restaura también el enlace local «Ver servicios». Esta corrección reemplaza la decisión de no repetir las secciones en Inicio.
+- El cambio afecta solo a Inicio; se conservan páginas internas y navegación multipágina.
+
+## 2026-11-26 — Retirar introducciones de páginas internas
+- El usuario pide quitar los bloques visibles de introducción de Servicios, Proyectos y Nosotros. No se sustituyen por otros bloques: la primera sección existente pasa arriba. Se conservan títulos de pestaña y una cabecera semántica sin impacto visual; no cambia Inicio.
+
+## 2026-11-26 — Despliegue del lote multipágina
+- El usuario solicita desplegar. Se autoriza commit y push normal de este lote a `origin/main`; GitHub registra despliegue Vercel exitoso del actual HEAD y el dominio aportado sirve sus mismos assets. No se cambia configuración de hosting sin evidencia de que sea necesario.
+- Antes de publicar: `git fetch origin` y divergencia `0 0`; en producción Inicio responde 200 y las internas todavía 404. Verificar el SHA y el dominio tras el push.

@@ -1,16 +1,19 @@
 /*
- * Superficie de la cabecera fija de Skyware (R9).
+ * Superficie de la cabecera fija de Skyware (R9) y estado de ruta actual (R3).
  *
  * CONTRATO con Header.jsx (lo aplica su propietario, no este archivo):
- *   <header class="site-header" data-scrolled={isScrolled} data-menu-open={isOpen}>
+ *   <header class="site-header" data-surface={isHome ? "home" : "internal"}
+ *           data-scrolled={isScrolled} data-menu-open={isOpen}>
  *     marca:   .site-header__brand-name / .site-header__brand-tagline
- *     enlaces: .site-header__nav-link
+ *     enlaces: .site-header__nav-link  (aria-current="page" en la ruta actual)
  *     toggle:  .site-header__menu-toggle
  *     panel móvil (opcional, recomendado): .site-header__menu-panel / .site-header__menu-link
  *
- * Estados:
- *   - Arriba y menú cerrado  -> data-scrolled="false" data-menu-open="false": transparente.
- *   - Desplazado o menú abierto -> superficie clara casi opaca con borde y sombra.
+ * Superficies:
+ *   - data-surface="home"     -> inicio: transparente arriba y menú cerrado;
+ *                                sólida al desplazarse o con el menú abierto.
+ *   - data-surface="internal" -> páginas internas: clara y opaca desde el
+ *                                borde superior, sin depender del scroll.
  *
  * El archivo se importa sin capa (unlayered), por lo que prevalece sobre las
  * utilidades de Tailwind sin necesidad de !important. No usa selectores
@@ -31,9 +34,9 @@
     color 180ms ease;
 }
 
-/* Desplazado o menú abierto: la misma superficie sólida en ambos casos. */
-.site-header[data-scrolled="true"],
-.site-header[data-menu-open="true"] {
+/* --- Inicio: desplazado o menú abierto ---------------------------------- */
+.site-header[data-surface="home"][data-scrolled="true"],
+.site-header[data-surface="home"][data-menu-open="true"] {
   background-color: rgba(255, 255, 255, 0.95);
   border-bottom-color: rgba(15, 23, 42, 0.08);
   box-shadow: 0 14px 34px -28px rgba(10, 29, 61, 0.55);
@@ -42,14 +45,24 @@
   color: var(--color-skyware-blue-dark, #0a1d3d);
 }
 
-/* Único estado transparente: arriba del todo y con el menú cerrado. */
-.site-header[data-scrolled="false"][data-menu-open="false"] {
+/* Inicio: único estado transparente, arriba del todo y con el menú cerrado. */
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] {
   background-color: transparent;
   border-bottom-color: transparent;
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   color: #ffffff;
+}
+
+/* --- Páginas internas: superficie clara opaca desde arriba -------------- */
+.site-header[data-surface="internal"] {
+  background-color: #ffffff;
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 30px -26px rgba(10, 29, 61, 0.5);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--color-skyware-blue-dark, #0a1d3d);
 }
 
 /* --- Marca -------------------------------------------------------------- */
@@ -63,12 +76,16 @@
   transition: color 180ms ease;
 }
 
-.site-header[data-scrolled="false"][data-menu-open="false"] .site-header__brand-name {
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__brand-name {
   color: #ffffff;
 }
 
-.site-header[data-scrolled="false"][data-menu-open="false"] .site-header__brand-tagline {
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__brand-tagline {
   color: var(--color-skyware-sky-blue, #60b6ff);
+}
+
+.site-header[data-surface="internal"] .site-header__brand-tagline {
+  color: var(--color-skyware-blue-medium, #0d47a1);
 }
 
 /* --- Enlaces de escritorio --------------------------------------------- */
@@ -82,13 +99,42 @@
   color: var(--color-skyware-blue-primary, #1976ff);
 }
 
-.site-header[data-scrolled="false"][data-menu-open="false"] .site-header__nav-link {
+.site-header[data-surface="internal"] .site-header__nav-link {
+  color: var(--color-skyware-blue-dark, #0a1d3d);
+}
+
+/* Sobre blanco, el azul medio mantiene el contraste del texto pequeño. */
+.site-header[data-surface="internal"] .site-header__nav-link:hover,
+.site-header[data-surface="internal"] .site-header__nav-link:focus-visible {
+  color: var(--color-skyware-blue-medium, #0d47a1);
+}
+
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link {
   color: rgba(255, 255, 255, 0.92);
 }
 
-.site-header[data-scrolled="false"][data-menu-open="false"] .site-header__nav-link:hover,
-.site-header[data-scrolled="false"][data-menu-open="false"] .site-header__nav-link:focus-visible {
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link:hover,
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link:focus-visible {
   color: var(--color-skyware-sky-blue, #60b6ff);
+}
+
+/* --- Página actual ------------------------------------------------------ */
+/* El subrayado de .nav-link::after (globals.css) queda fijo, con más grosor:
+   la marca no depende solo del color. */
+.site-header .site-header__nav-link[aria-current="page"] {
+  color: var(--color-skyware-blue-dark, #0a1d3d);
+  font-weight: 600;
+}
+
+.site-header .site-header__nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  bottom: -0.45rem;
+  height: 2px;
+}
+
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link[aria-current="page"] {
+  color: #ffffff;
 }
 
 /* --- Botón de menú móvil ----------------------------------------------- */
@@ -107,13 +153,13 @@
   border-color: rgba(25, 118, 255, 0.45);
 }
 
-.site-header[data-scrolled="false"][data-menu-open="false"] .site-header__menu-toggle {
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__menu-toggle {
   background-color: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.4);
   color: #ffffff;
 }
 
-.site-header[data-scrolled="false"][data-menu-open="false"] .site-header__menu-toggle:hover {
+.site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__menu-toggle:hover {
   background-color: rgba(255, 255, 255, 0.2);
   border-color: rgba(255, 255, 255, 0.6);
 }
@@ -135,6 +181,13 @@
 .site-header .site-header__menu-link:focus-visible {
   background-color: var(--color-skyware-sky-blue-light, #d6e8ff);
   color: var(--color-skyware-blue-medium, #0d47a1);
+}
+
+/* Página actual en el menú móvil: fondo teñido y peso mayor, no solo color. */
+.site-header .site-header__menu-link[aria-current="page"] {
+  background-color: var(--color-skyware-sky-blue-light, #d6e8ff);
+  color: var(--color-skyware-blue-dark, #0a1d3d);
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

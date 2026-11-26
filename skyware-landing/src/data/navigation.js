@@ -1,9 +1,13 @@
+/**
+ * Destinos del menú principal (escritorio y móvil).
+ *
+ * Son rutas canónicas del build multipágina y deben coincidir exactamente con
+ * el valor que cada página entrega a <Header currentPath>: `/`, `/servicios/`,
+ * `/proyectos/` y `/Nosotros/`. No normalizar caja ni barra final aquí.
+ */
 export const navigationItems = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Proceso", href: "#proceso" },
-  { label: "Planes", href: "#planes" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Preguntas", href: "#faq" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Inicio", href: "/" },
+  { label: "Servicios", href: "/servicios/" },
+  { label: "Proyectos", href: "/proyectos/" },
+  { label: "Nosotros", href: "/Nosotros/" },
 ];

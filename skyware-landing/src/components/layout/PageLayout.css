@@ -1,0 +1,17 @@
+/*
+ * Ajustes de las páginas internas con cabecera fija.
+ *
+ * Los fragmentos (#planes, #proceso, #faq…) apuntan a secciones que React
+ * monta después de leer el HTML. Al desplazarse a un destino se deja un margen
+ * superior equivalente a la cabecera fija más una separación breve, para que
+ * el título de la sección no quede debajo de la barra.
+ */
+.page-shell [id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Anclas de Inicio: el margen solo afecta al desplazamiento, no al layout,
+   y las internas conservan el margen de .page-shell. */
+main:not(.page-shell) section[id] {
+  scroll-margin-top: 6rem;
+}

@@ -92,7 +92,7 @@ export function LogoMark({ className = "h-12 w-14 shrink-0" }) {
 export default function Logo({ showTagline = true }) {
   return (
     <a
-      href="#inicio"
+      href="/"
       className="flex items-center gap-2 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-100"
       aria-label={`${siteConfig.name} inicio`}
     >

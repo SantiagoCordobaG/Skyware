@@ -7,10 +7,38 @@ import Logo from "./Logo";
 import useScrolledHeader from "./useScrolledHeader";
 import "./HeaderSurface.css";
 
-export default function Header() {
+const HOME_PATH = "/";
+
+/**
+ * Compara rutas ignorando la barra final. Las rutas se declaran en
+ * `data/navigation.js` y las entrega cada página al montar el Header, así que
+ * la comparación es exacta en caja y contenido; solo la barra final se tolera
+ * para no perder el estado activo por un enlace escrito a mano.
+ *
+ * @param {string} path Ruta actual de la página.
+ * @param {string} href Destino del enlace de menú.
+ * @returns {boolean} true si ambos apuntan a la misma página.
+ */
+function isCurrentPath(path, href) {
+  const canonical = (value) => String(value ?? "").replace(/\/+$/, "") || HOME_PATH;
+
+  return canonical(path) === canonical(href);
+}
+
+/**
+ * Cabecera fija del sitio.
+ *
+ * @param {{ currentPath?: string }} props
+ *   `currentPath` es la ruta canónica de la página que monta el Header
+ *   (`/`, `/servicios/`, `/proyectos/` o `/Nosotros/`). Con `/` la cabecera se
+ *   mantiene transparente arriba y sólida al desplazarse; en el resto de rutas
+ *   usa siempre la superficie clara sólida. Por defecto se asume inicio.
+ */
+export default function Header({ currentPath = HOME_PATH }) {
   const [isOpen, setIsOpen] = useState(false);
   const menuToggleRef = useRef(null);
   const isScrolled = useScrolledHeader();
+  const isHome = isCurrentPath(currentPath, HOME_PATH);
 
   useEffect(() => {
     if (!isOpen) {
@@ -28,11 +56,28 @@ export default function Header() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  const renderMenuItem = (item, className, onNavigate) => {
+    const isCurrent = isCurrentPath(currentPath, item.href);
+
+    return (
+      <a
+        key={item.href}
+        href={item.href}
+        aria-current={isCurrent ? "page" : undefined}
+        onClick={onNavigate}
+        className={className}
+      >
+        {item.label}
+      </a>
+    );
+  };
+
   return (
     <header
       className="site-header fixed inset-x-0 top-0 z-50 border-b"
       data-scrolled={isScrolled}
       data-menu-open={isOpen}
+      data-surface={isHome ? "home" : "internal"}
     >
       <nav
         className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"
@@ -41,15 +86,12 @@ export default function Header() {
         <Logo />
 
         <div className="hidden items-center gap-4 lg:flex xl:gap-8">
-          {navigationItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="site-header__nav-link nav-link rounded-lg text-sm font-medium text-slate-700 transition-colors duration-150 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200 focus-visible:ring-offset-2"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navigationItems.map((item) =>
+            renderMenuItem(
+              item,
+              "site-header__nav-link nav-link rounded-lg text-sm font-medium text-slate-700 transition-colors duration-150 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200 focus-visible:ring-offset-2",
+            ),
+          )}
         </div>
 
         <div className="hidden lg:block">
@@ -87,16 +129,13 @@ export default function Header() {
         <div>
           <div className="site-header__menu-panel px-5 py-4">
             <div className="grid gap-3">
-              {navigationItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="site-header__menu-link rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navigationItems.map((item) =>
+                renderMenuItem(
+                  item,
+                  "site-header__menu-link rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100",
+                  () => setIsOpen(false),
+                ),
+              )}
               <Button
                 href={siteConfig.whatsapp.url}
                 ariaLabel={siteConfig.whatsapp.ariaLabel}

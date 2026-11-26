@@ -35,9 +35,9 @@ export const siteConfig = {
   },
   socialLinks: [],
   footerServiceLinks: [
-    { label: "Páginas web", href: "#servicios" },
-    { label: "Landing pages", href: "#servicios" },
-    { label: "Automatización", href: "#servicios" },
-    { label: "Soluciones con IA", href: "#servicios" },
+    { label: "Páginas web", href: "/servicios/#servicios" },
+    { label: "Landing pages", href: "/servicios/#servicios" },
+    { label: "Automatización", href: "/servicios/#servicios" },
+    { label: "Soluciones con IA", href: "/servicios/#servicios" },
   ],
 };
