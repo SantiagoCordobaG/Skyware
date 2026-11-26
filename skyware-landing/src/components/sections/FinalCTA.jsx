@@ -10,7 +10,7 @@ export default function FinalCTA() {
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10">
           <LogoMark className="h-10 w-12 shrink-0" />
         </div>
-        <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-black tracking-tight sm:text-6xl">
+        <h2 className="type-display mx-auto mt-6 max-w-3xl text-4xl sm:text-6xl">
           {finalCtaContent.title}
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-blue-100">

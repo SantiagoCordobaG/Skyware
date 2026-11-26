@@ -1,0 +1,55 @@
+@layer components {
+  .cursor-grid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    --cg-cell-size: 60px;
+    --cg-grid-color: #ffffff;
+    --cg-grid-opacity: 0.08;
+    --cg-line-width: 1px;
+  }
+
+  .cursor-grid--layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cursor-grid__canvas {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .cursor-grid[data-cursor-grid="webgl"] .cursor-grid__canvas {
+    display: block;
+  }
+
+  .cursor-grid__fallback {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    opacity: var(--cg-grid-opacity);
+    background-image:
+      linear-gradient(to right, var(--cg-grid-color) var(--cg-line-width), transparent var(--cg-line-width)),
+      linear-gradient(to bottom, var(--cg-grid-color) var(--cg-line-width), transparent var(--cg-line-width));
+    background-size: var(--cg-cell-size) var(--cg-cell-size);
+    background-position: center;
+  }
+
+  .cursor-grid[data-cursor-grid="webgl"] .cursor-grid__fallback {
+    display: none;
+  }
+
+  .cursor-grid__children {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+  }
+}

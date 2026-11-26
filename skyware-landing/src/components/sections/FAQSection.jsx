@@ -24,7 +24,7 @@ export default function FAQSection() {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left font-black text-slate-950 focus:outline-none focus:ring-4 focus:ring-blue-100"
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold text-slate-950 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
                   aria-expanded={isOpen}
                   aria-controls={answerId}
                 >

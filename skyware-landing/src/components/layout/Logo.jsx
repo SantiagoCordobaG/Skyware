@@ -89,7 +89,7 @@ export function LogoMark({ className = "h-12 w-14 shrink-0" }) {
   );
 }
 
-export default function Logo() {
+export default function Logo({ showTagline = true }) {
   return (
     <a
       href="#inicio"
@@ -98,12 +98,14 @@ export default function Logo() {
     >
       <LogoMark />
       <div className="leading-none">
-        <span className="block text-2xl font-black tracking-tight text-[var(--color-skyware-blue-dark)]">
+        <span className="site-header__brand-name block text-2xl font-black tracking-tight text-[var(--color-skyware-blue-dark)]">
           {siteConfig.name}
         </span>
-        <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.28em] text-blue-600">
-          {siteConfig.tagline}
-        </span>
+        {showTagline ? (
+          <span className="site-header__brand-tagline mt-1 block text-[9px] font-bold uppercase tracking-[0.28em] text-blue-600 lg:hidden xl:block">
+            {siteConfig.tagline}
+          </span>
+        ) : null}
       </div>
     </a>
   );

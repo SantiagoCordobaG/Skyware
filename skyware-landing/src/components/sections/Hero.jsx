@@ -1,28 +1,115 @@
-import { CheckCircle2 } from "lucide-react";
+import { useRef } from "react";
 import { siteConfig } from "../../config/site";
 import { heroContent } from "../../data/landingContent";
+import useMediaQuery from "../../hooks/useMediaQuery";
+import useStickyHero from "../../hooks/useStickyHero";
 import Button from "../ui/Button";
-import SectionBadge from "../ui/SectionBadge";
-import { Spotlight, SpotlightCard } from "../ui/Spotlight";
+import CursorGrid from "../ui/CursorGrid";
+import DepthText from "../ui/DepthText";
+
+const heroTitleLines = heroContent.title.split("\n");
+const [heroTitleLead, heroTitleAccent] = heroTitleLines;
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const isCompactViewport = useMediaQuery("(max-width: 767px)");
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const isDepthStatic = isCompactViewport || prefersReducedMotion;
+  const { isSticky, isCovered } = useStickyHero(heroRef, {
+    enabled: !isCompactViewport && !prefersReducedMotion,
+  });
+
+  const revealHeroOnFocus = (event) => {
+    const scrollTop = window.scrollY || window.pageYOffset || 0;
+
+    if (scrollTop <= 0 || !(event.target instanceof Element)) {
+      return;
+    }
+
+    const heroHeight = heroRef.current?.offsetHeight ?? 0;
+    const contentTop = heroHeight - scrollTop;
+    const focusRect = event.target.getBoundingClientRect();
+
+    // Basta con que el borde inferior del control entre en la zona cubierta.
+    if (isCovered || focusRect.bottom > contentTop) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  };
+
   return (
     <section
+      ref={heroRef}
       id="inicio"
-      className="relative overflow-hidden bg-gradient-to-b from-[var(--color-skyware-surface-light)] via-white to-white pt-32"
+      onFocusCapture={revealHeroOnFocus}
+      data-sticky-hero={isSticky ? "true" : "false"}
+      data-hero-covered={isCovered ? "true" : "false"}
+      className={`${isSticky ? "sticky top-0" : "relative"} ${isCovered ? "-translate-y-full" : ""} isolate flex min-h-svh flex-col justify-center overflow-hidden bg-[#0a1d3d] py-32 text-white`}
     >
-      <div className="absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-200/30 blur-3xl" />
-      <div className="mx-auto max-w-7xl px-5 pb-20 lg:px-8 lg:pb-28">
-        <div className="relative max-w-4xl">
-          <SectionBadge>{heroContent.badge}</SectionBadge>
-          <h1 className="max-w-4xl text-5xl font-black tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
-            {heroContent.title}
+      <div
+        aria-hidden="true"
+        className="hero-backdrop pointer-events-none absolute inset-0"
+      />
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <CursorGrid
+          className="cursor-grid--layer opacity-75"
+          staticMode={isDepthStatic}
+          cellSize={60}
+          color="#1976ff"
+          gridColor="#60b6ff"
+          gridOpacity={0.12}
+          fillOpacity={0.06}
+          spotlight={0.6}
+          clickPulse
+          ambient={0}
+          pulseInterval={8000}
+          intro
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="hero-enter hero-enter-brand type-display text-[0.8rem] uppercase tracking-[0.28em] text-blue-100">
+            {siteConfig.name}
+          </p>
+
+          <h1
+            id="hero-title"
+            aria-label={heroContent.title.replace(/\n/g, " ")}
+            className="hero-title type-display hero-enter hero-enter-title mx-auto mt-7 text-white"
+          >
+            <span aria-hidden="true" className="hero-title-line">
+              {heroTitleLead}
+            </span>
+            <span aria-hidden="true" className="hero-title-line hero-title-depth">
+              <DepthText
+                key={isDepthStatic ? "depth-static" : "depth-live"}
+                text={heroTitleAccent}
+                layers={34}
+                depth={2.4}
+                tilt={7.5}
+                smoothing={0.14}
+                perspective={900}
+                autoOrbit
+                orbitSpeed={0.35}
+                pointerTracking
+                faceColor="#e0f2fe"
+                depthColor="#1976ff"
+                shadow
+                intro
+                fontSize="inherit"
+                fontWeight={620}
+                paused={isDepthStatic}
+                className="hero-depth-text"
+              />
+            </span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+
+          <p className="hero-enter hero-enter-copy mx-auto mt-6 max-w-2xl text-lg leading-8 text-blue-100">
             {heroContent.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="hero-enter hero-enter-actions mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               href={siteConfig.whatsapp.url}
               ariaLabel="Solicitar una página web profesional por WhatsApp"
@@ -33,18 +120,6 @@ export default function Hero() {
               {heroContent.secondaryCta}
             </Button>
           </div>
-
-          <Spotlight className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {heroContent.highlights.map((item) => (
-              <SpotlightCard
-                key={item}
-                className="p-4 text-sm font-bold text-slate-700"
-              >
-                <CheckCircle2 className="mb-2 h-5 w-5 text-blue-600" />
-                {item}
-              </SpotlightCard>
-            ))}
-          </Spotlight>
         </div>
       </div>
     </section>

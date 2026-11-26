@@ -54,7 +54,7 @@ export default function SocialProofSection() {
                   </div>
 
                   <div className="mt-7">
-                    <h3 className="min-h-[5.5rem] text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+                    <h3 className="type-display min-h-[5.5rem] text-3xl text-slate-950 sm:text-4xl">
                       {project.title}
                     </h3>
                     <p className="mt-4 min-h-[8rem] leading-8 text-slate-600">

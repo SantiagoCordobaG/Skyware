@@ -1,5 +1,53 @@
 @import "tailwindcss";
 
+/*
+ * Fuentes autoalojadas, descargadas de la distribución oficial de Google Fonts
+ * (github.com/google/fonts, licencia SIL Open Font License 1.1 en public/fonts).
+ * Archivo es variable en wdth (62%–125%) y wght (100–900); Inter en wght.
+ */
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo Variable", "Archivo", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   --color-skyware-blue-dark: #0a1d3d;
   --color-skyware-blue-medium: #0d47a1;
@@ -27,6 +75,161 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  text-wrap: pretty;
+}
+
+/* --- Sistema tipográfico -------------------------------------------------
+   Archivo para titulares (620 / 118%), Inter para lectura y controles.
+   ---------------------------------------------------------------------- */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-stretch: 118%;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 6.4vw, 4.5rem);
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+/* 320px: la línea «SOFTWARE A OTRO» debe caber sin recorte. */
+@media (max-width: 359px) {
+  .hero-title {
+    font-size: clamp(1.35rem, 6.9vw, 1.6rem);
+  }
+}
+
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-title-depth {
+  line-height: 1;
+}
+
+.hero-depth-text {
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-stretch: 118%;
+  vertical-align: top;
+}
+
+@media (max-width: 480px) {
+  .type-display {
+    font-stretch: 112%;
+    letter-spacing: -0.022em;
+  }
+}
+
+/* --- Hero: fondo y entrada ---------------------------------------------- */
+.hero-backdrop {
+  background: #121316;
+}
+
+/* Entrada única del hero: grupos escalonados, sin repetición ni scroll. */
+@keyframes sky-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(5px);
+    clip-path: inset(0 0 18% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    clip-path: inset(0);
+  }
+}
+
+.hero-enter {
+  animation: sky-reveal 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-brand {
+  animation-delay: 40ms;
+}
+
+.hero-enter-title {
+  animation-delay: 100ms;
+}
+
+.hero-enter-copy {
+  animation-delay: 170ms;
+}
+
+.hero-enter-actions {
+  animation-delay: 240ms;
+}
+
+/* --- Microinteracciones ------------------------------------------------ */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.35rem;
+  left: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: right;
+  background: currentColor;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms ease-out;
+}
+
+.mobile-menu.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.mobile-menu > div {
+  overflow: hidden;
+}
+
+@media (min-width: 64rem) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+
+  .nav-link::after,
+  .mobile-menu {
+    transition: none !important;
+  }
 }
 
 #root {

@@ -32,7 +32,7 @@ export default function PlansSection() {
                   {plan.featuredLabel}
                 </div>
               )}
-              <h3 className="text-2xl font-black">{plan.name}</h3>
+              <h3 className="type-display text-2xl">{plan.name}</h3>
               <p
                 className={`mt-3 leading-7 ${
                   plan.featured ? "text-blue-100" : "text-slate-600"

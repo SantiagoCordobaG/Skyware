@@ -17,14 +17,16 @@ export default function SkywareLandingPage() {
       <Header />
       <main id="contenido" className="min-h-screen bg-white font-sans text-slate-950">
         <Hero />
-        <ProblemSolution />
-        <ServicesSection />
-        <ProcessSection />
-        <SocialProofSection />
-        <PlansSection />
-        <TrustAndAISection />
-        <FAQSection />
-        <FinalCTA />
+        <div className="landing-content relative z-10 bg-white">
+          <ProblemSolution />
+          <ServicesSection />
+          <ProcessSection />
+          <SocialProofSection />
+          <PlansSection />
+          <TrustAndAISection />
+          <FAQSection />
+          <FinalCTA />
+        </div>
       </main>
       <Footer />
       <FloatingWhatsAppButton />

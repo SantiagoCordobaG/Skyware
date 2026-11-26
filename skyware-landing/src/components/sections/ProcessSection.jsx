@@ -14,7 +14,7 @@ export default function ProcessSection() {
               <div className="mb-6 text-5xl font-black text-blue-100">
                 {item.step}
               </div>
-              <h3 className="text-xl font-black text-slate-950">
+              <h3 className="type-display text-xl text-slate-950">
                 {item.title}
               </h3>
               <p className="mt-3 leading-7 text-slate-600">

@@ -304,7 +304,7 @@ export default function ServicesSection() {
                       <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </div>
-                      <h3 className="text-xl font-black text-slate-950">
+                      <h3 className="type-display text-xl text-slate-950">
                         {service.title}
                       </h3>
                       <p className="mt-3 leading-7 text-slate-600">

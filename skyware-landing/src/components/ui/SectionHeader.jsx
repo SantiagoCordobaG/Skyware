@@ -16,7 +16,7 @@ export default function SectionHeader({
     >
       {badge && <SectionBadge>{badge}</SectionBadge>}
       <h2
-        className={`text-3xl font-black tracking-tight text-slate-950 sm:text-5xl ${titleClassName}`}
+        className={`type-display text-3xl text-slate-950 sm:text-5xl ${titleClassName}`}
       >
         {title}
       </h2>

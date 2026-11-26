@@ -9,7 +9,7 @@ export default function BenefitsSection() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <div>
           <SectionBadge>{benefitsIntro.badge}</SectionBadge>
-          <h2 className="text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
+          <h2 className="type-display text-3xl text-slate-950 sm:text-5xl">
             {benefitsIntro.title}
           </h2>
           <p className="mt-5 text-lg leading-8 text-slate-600">

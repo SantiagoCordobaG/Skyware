@@ -9,7 +9,7 @@ export default function TrustAndAISection() {
       <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-2 lg:px-8">
         <div className="rounded-[2rem] border border-slate-100 bg-white p-8 shadow-sm lg:p-10">
           <SectionBadge>{trustIntro.badge}</SectionBadge>
-          <h2 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+          <h2 className="type-display text-3xl text-slate-950 sm:text-4xl">
             {trustIntro.title}
           </h2>
           <p className="mt-5 leading-8 text-slate-600">
@@ -30,7 +30,7 @@ export default function TrustAndAISection() {
 
         <div className="rounded-[2rem] bg-gradient-to-br from-[var(--color-skyware-blue-medium)] to-[var(--color-skyware-blue-primary)] p-8 text-white shadow-2xl shadow-blue-900/10 lg:p-10">
           <SectionBadge>{aiIntro.badge}</SectionBadge>
-          <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+          <h2 className="type-display text-3xl sm:text-4xl">
             {aiIntro.title}
           </h2>
           <p className="mt-5 leading-8 text-blue-50">{aiIntro.description}</p>

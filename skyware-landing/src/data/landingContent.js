@@ -6,7 +6,7 @@ import manjaresInventarioPreview from "../assets/images/ManjaresInventario.png";
 
 export const heroContent = {
   badge: "Diseño web para negocios que quieren crecer",
-  title: "Creamos páginas web profesionales para que tu negocio venda más",
+  title: "SOFTWARE A OTRO\nNIVEL",
   subtitle:
     "En Skyware ayudamos a emprendedores, restaurantes y pequeños negocios a tener una presencia digital moderna, confiable y lista para atraer clientes.",
   primaryCta: "Solicitar mi página web",

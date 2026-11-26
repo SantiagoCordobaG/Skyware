@@ -11,7 +11,7 @@ export default function ProblemSolution() {
       <div className="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-2 lg:px-8">
         <Card className="bg-slate-50 p-8 lg:p-10">
           <SectionBadge>{problem.badge}</SectionBadge>
-          <h2 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
+          <h2 className="type-display text-3xl text-slate-950 sm:text-4xl">
             {problem.title}
           </h2>
           <p className="mt-5 text-slate-600">{problem.description}</p>
@@ -30,7 +30,7 @@ export default function ProblemSolution() {
 
         <div className="rounded-[2rem] bg-[var(--color-skyware-blue-dark)] p-8 text-white shadow-2xl shadow-blue-900/10 lg:p-10">
           <SectionBadge>{solution.badge}</SectionBadge>
-          <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+          <h2 className="type-display text-3xl sm:text-4xl">
             {solution.title}
           </h2>
           <p className="mt-5 text-blue-100">{solution.description}</p>
