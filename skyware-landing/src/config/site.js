@@ -8,7 +8,7 @@ export const siteConfig = {
   tagline: "Construye. Conecta. Eleva.",
   description:
     "Skyware crea páginas web, soluciones digitales, automatizaciones e inteligencia artificial para pequeños negocios y emprendedores.",
-  url: "https://skyware.com",
+  url: "https://skyware-seven.vercel.app",
   city: "Cali, Colombia",
   country: "Colombia",
   email,

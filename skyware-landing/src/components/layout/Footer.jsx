@@ -1,6 +1,12 @@
+/* global __SKYWARE_BUILD_YEAR__ */
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "../../config/site";
 import Logo from "./Logo";
+
+const currentYear =
+  typeof __SKYWARE_BUILD_YEAR__ === "number"
+    ? __SKYWARE_BUILD_YEAR__
+    : new Date().getFullYear();
 
 export default function Footer() {
   return (
@@ -54,8 +60,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-10 max-w-7xl border-t border-[var(--theme-line)] px-5 pt-6 text-sm text-[var(--theme-ink-muted)] lg:px-8">
-        © {new Date().getFullYear()} {siteConfig.name}. Todos los derechos
-        reservados.
+        © {currentYear} {siteConfig.name}. Todos los derechos reservados.
       </div>
     </footer>
   );

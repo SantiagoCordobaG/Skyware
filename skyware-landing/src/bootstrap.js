@@ -1,5 +1,5 @@
 import { StrictMode, createElement } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { siteConfig } from "./config/site";
 import { initTheme } from "./theme";
 import "./styles/globals.css";
@@ -31,7 +31,13 @@ export function startApp(Page) {
   initTheme();
   applyBrandColors(siteConfig.colors);
 
-  createRoot(container).render(
-    createElement(StrictMode, null, createElement(Page)),
-  );
+  const tree = createElement(StrictMode, null, createElement(Page));
+
+  // En el build, el HTML llega prerenderizado desde el mismo árbol React: se
+  // hidrata sin reemplazarlo. En dev el contenedor está vacío y se monta.
+  if (container.hasChildNodes()) {
+    hydrateRoot(container, tree);
+  } else {
+    createRoot(container).render(tree);
+  }
 }

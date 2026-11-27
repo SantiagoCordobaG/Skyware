@@ -18,7 +18,7 @@ Repositorio: [SantiagoCordobaG/Skyware](https://github.com/SantiagoCordobaG/Skyw
 - Sitio multipagina: Inicio, Servicios, Proyectos y Nosotros, cada uno con su propio HTML.
 - Secciones de servicios, proceso, planes, prueba social, preguntas frecuentes y CTA final.
 - Contenido centralizado en archivos de `src/data`.
-- Configuracion de marca y datos de contacto en `src/config`; titulos, metadatos y JSON-LD en cada HTML.
+- Configuracion de marca y datos de contacto en `src/config`; origen, titulos, metadatos, JSON-LD, robots y sitemap en `src/config/seo.js`.
 - Logo SVG personalizado de Skyware.
 - Efecto spotlight en las cards destacadas del hero.
 
@@ -56,10 +56,11 @@ Rutas canonicas: `/`, `/servicios/`, `/proyectos/` y `/Nosotros/` (con `N` mayus
 ## Scripts
 
 ```bash
-npm run dev      # Levanta el servidor local
-npm run build    # Genera la version de produccion
-npm run preview  # Previsualiza el build
-npm run lint     # Revisa errores de lint
+npm run dev        # Levanta el servidor local
+npm run build      # Genera la version de produccion y prerenderiza las rutas
+npm run preview    # Previsualiza el build
+npm run lint       # Revisa errores de lint
+npm run check:seo  # Valida metadatos, contenido y archivos SEO de dist/
 ```
 
 ## Personalizacion

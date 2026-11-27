@@ -37,12 +37,24 @@ npm run dev
 npm run build
 npm run preview
 npm run lint
+npm run check:seo
 ```
+
+`npm run build` ejecuta el build cliente de Vite, prerenderiza las cuatro
+páginas con los mismos componentes React (`renderToString`) en `dist/` y
+elimina el build SSR temporal. El cliente hidrata ese HTML con `hydrateRoot`;
+en desarrollo, donde el contenedor llega vacío, monta con `createRoot`.
+
+`npm run check:seo` valida el contenido de `dist/`: cuatro documentos,
+canonical/Open Graph/Twitter Card, imagen social PNG 1200×630, JSON-LD
+parseable, un único `h1`, contenido y enlaces reales por ruta, `robots.txt` y
+`sitemap.xml`. Debe ejecutarse después de `npm run build`.
 
 ## Dónde editar
 
 - Configuración de marca y contacto: `src/config/site.js`
-- Metadatos, Open Graph y JSON-LD inicial: cada `index.html`
+- Origen canónico, rutas, títulos, descripciones, Open Graph, JSON-LD,
+  `robots.txt` y `sitemap.xml`: `src/config/seo.js`
 - Contenido editable: `src/data/`
 - Componentes de secciones: `src/components/sections/`
 - Envoltorio común de página: `src/components/layout/PageLayout.jsx`
@@ -62,6 +74,51 @@ dist/proyectos/index.html
 dist/Nosotros/index.html
 ```
 
+## SEO técnico y cambio de dominio
+
+El origen canónico actual es `https://skyware-seven.vercel.app`. Las cuatro
+rutas indexables y sus documentos son:
+
+| URL canónica | Documento |
+| --- | --- |
+| `https://skyware-seven.vercel.app/` | `dist/index.html` |
+| `https://skyware-seven.vercel.app/servicios/` | `dist/servicios/index.html` |
+| `https://skyware-seven.vercel.app/proyectos/` | `dist/proyectos/index.html` |
+| `https://skyware-seven.vercel.app/Nosotros/` | `dist/Nosotros/index.html` |
+
+Para cambiar de dominio, edita únicamente `url` en `src/config/site.js`
+(`src/config/seo.js` deriva de ahí el origen, canonical, Open Graph, JSON-LD,
+sitemap y robots). Después ejecuta `npm run build && npm run check:seo` y
+despliega el contenido de `dist/`. El sitemap se genera sin `lastmod` porque el
+proyecto no guarda fechas de modificación verificables.
+
+### Variantes de URL en Vercel
+
+- La URL canónica definida por el sitio es siempre la forma con barra. El
+  despliegue actual de Vercel también responde 200 a `/servicios`,
+  `/proyectos` y `/Nosotros` sin barra, pero esa variante no es la canónica:
+  canonical, Open Graph y sitemap apuntan a la forma con barra. Los motores
+  deben consolidarla en esa URL.
+- `/nosotros/` en minúscula responde 404 porque el sistema de archivos de
+  Vercel distingue mayúsculas. La ruta correcta es `/Nosotros/`.
+- En desarrollo y preview, `vite.config.js` mantiene el 308 de las tres rutas
+  conocidas sin barra conservando la query; una ruta inexistente responde 404.
+
+### Search Console
+
+Sin cambiar DNS ni publicar en este bloque:
+
+1. Verifica la propiedad de tipo «prefijo de URL»
+   `https://skyware-seven.vercel.app/` con el método que permita el despliegue
+   (archivo HTML o etiqueta meta). No se añade ningún token mientras no exista
+   uno real.
+2. Envía `https://skyware-seven.vercel.app/sitemap.xml`.
+3. Inspecciona y solicita indexación de las cuatro URL canónicas.
+4. Repite la inspección tras cambiar de dominio: actualiza `siteConfig.url`,
+   reconstruye, vuelve a verificar la nueva propiedad y envía el nuevo sitemap.
+
+No se prometen posiciones, tráfico ni resultados enriquecidos.
+
 ## Requisitos de hosting
 
 - Publicar el contenido de `dist/` en la raíz del dominio.
@@ -70,10 +127,11 @@ dist/Nosotros/index.html
   conocidas sin barra (`/servicios`, `/proyectos`, `/Nosotros`) a su forma con
   barra, conservando la query. Ese middleware no se ejecuta en un hosting
   estático.
-- En producción, el hosting debe configurar el directory index y su propio
-  redirect 301/308 de `/servicios` → `/servicios/`, etc. Sin esa configuración,
-  `vite preview` y los servidores estáticos devuelven 404 para la forma sin
-  barra.
+- En producción, el hosting debe configurar el directory index y, si se desea
+  una redirección propia, el 301/308 de `/servicios` → `/servicios/`, etc. Sin
+  ese redirect, los servidores estáticos sin middleware devuelven 404 para la
+  forma sin barra; `vite preview` sí responde 308 porque aplica el middleware
+  de `vite.config.js`.
 - Preservar la caja de los nombres: `/Nosotros/` no equivale a `/nosotros/` en
   sistemas de archivos sensibles a mayúsculas.
 - No configurar un fallback SPA hacia `index.html`: cada ruta debe resolver su
