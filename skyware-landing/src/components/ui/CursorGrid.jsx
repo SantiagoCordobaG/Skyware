@@ -3,9 +3,12 @@
 // Upstream license: MIT + Commons Clause v1.0, https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 // (use as part of a website/product; no resale or redistribution of the component itself).
 // Local changes: published JS kept (WebGL2 shader, texture state and cursor/pulse physics),
-// Skyware palette defaults, `staticMode` for mobile/reduced-motion, runtime reduced-motion
-// handling, hidden/offscreen suspension, CSS fallback grid, state clamps and full
-// shader/program/texture/VAO/listener/observer/RAF cleanup on success and failure.
+// Skyware palette defaults, `staticMode` for the caller's static mode (used for
+// reduced motion), runtime reduced-motion handling, hidden/offscreen suspension, CSS
+// fallback grid, state clamps and full shader/program/texture/VAO/listener/observer/RAF
+// cleanup on success and failure. Pointer follow and tap pulses ignore
+// `pointerType === "touch"` so touch scrolling does no extra work; the intro and the
+// periodic pulse still run on touch devices with WebGL.
 //
 // Contract: `staticMode` (the chosen mode prop; replaces a separate `paused` prop)
 // renders the complete CSS grid with no WebGL context, pointer work, click pulses or
@@ -640,6 +643,10 @@ const CursorGrid = ({
       };
 
       const onPointerMove = event => {
+        // El seguimiento del puntero es una afordancia de ratón/lápiz: se ignora
+        // el tacto para no trabajar ni alterar el brillo durante el scroll
+        // táctil. El pulso periódico y la entrada siguen activos.
+        if (event.pointerType === "touch") return;
         const { x, y, inside } = locate(event);
         const was = pointer.inside;
         pointer.inside = inside;
@@ -658,6 +665,9 @@ const CursorGrid = ({
       };
 
       const onPointerDown = event => {
+        // Sin pulso por toque: el tap ya se usa para desplazar/activar y aquí
+        // solo aportaría trabajo extra en móvil.
+        if (event.pointerType === "touch") return;
         const s = settingsRef.current;
         const { x, y, inside } = locate(event);
         if (!inside || !s.clickPulse || motionQuery?.matches || staticMode) return;

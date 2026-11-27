@@ -123,7 +123,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  /* Sin override: manda el sistema, también en cambios en vivo y sin JS. */
+  :root:not([data-theme]) {
     --theme-page: #121316;
     --theme-surface: #171a21;
     --theme-surface-muted: #15181e;
@@ -180,6 +181,70 @@
     color-scheme: dark;
   }
 }
+
+/*
+ * Override explícito: gana a la media query (incluido el oscuro sobre un
+ * sistema claro y el claro sobre un sistema oscuro). Mantener este bloque
+ * sincronizado con el anterior; la comprobación compara las variables
+ * resueltas por ambos caminos.
+ */
+:root[data-theme="dark"] {
+  --theme-page: #121316;
+  --theme-surface: #171a21;
+  --theme-surface-muted: #15181e;
+  --theme-surface-raised: rgba(23, 26, 33, 0.92);
+  --theme-ink: #e8eef8;
+  --theme-ink-muted: #a7b2c4;
+  --theme-line: #2a2f38;
+  --theme-control-border: #ffffff;
+  --theme-control-bg: #ffffff;
+  --theme-control-ink: #0f172a;
+  --theme-accent: #a9d2ff;
+  --theme-accent-icon: #60b6ff;
+  --theme-badge-bg: rgba(25, 118, 255, 0.16);
+  --theme-badge-border: rgba(96, 182, 255, 0.32);
+  --theme-badge-ink: #a9d2ff;
+  --theme-cta: #1466e0;
+  --theme-cta-hover: #0f63dd;
+  --theme-cta-ink: #ffffff;
+  --theme-focus: #8ec5ff;
+  --theme-selection-bg: #1d4ed8;
+  --theme-selection-ink: #ffffff;
+  --theme-step: #60b6ff;
+  --theme-header-surface: rgba(18, 19, 22, 0.95);
+  --theme-header-border: rgba(255, 255, 255, 0.12);
+  --theme-header-shadow: 0 14px 34px -28px rgba(0, 0, 0, 0.85);
+  --theme-header-ink: #e8eef8;
+  --theme-header-top-ink: #ffffff;
+  --theme-header-top-nav: rgba(255, 255, 255, 0.92);
+  --theme-header-top-nav-hover: #60b6ff;
+  --theme-header-top-tagline: #60b6ff;
+  --theme-header-toggle-bg: rgba(255, 255, 255, 0.12);
+  --theme-header-toggle-border: rgba(255, 255, 255, 0.4);
+  --theme-header-toggle-ink: #ffffff;
+  --theme-header-toggle-hover-bg: rgba(255, 255, 255, 0.2);
+  --theme-header-toggle-hover-border: rgba(255, 255, 255, 0.6);
+  --theme-header-panel: #171a21;
+  --theme-header-panel-border: rgba(255, 255, 255, 0.12);
+  --theme-menu-hover-bg: rgba(25, 118, 255, 0.2);
+  --theme-menu-hover-ink: #bfe0ff;
+  --theme-menu-current-bg: rgba(25, 118, 255, 0.26);
+  --theme-menu-current-ink: #e8eef8;
+  --theme-hero-bg: #121316;
+  --theme-hero-ink: #ffffff;
+  --theme-hero-muted: #bfdbfe;
+  --theme-hero-brand: #dbeafe;
+  --theme-hero-depth-face: #e0f2fe;
+  --theme-hero-depth-layer: #1976ff;
+  --theme-spotlight-bg: rgba(23, 26, 33, 0.92);
+  --theme-spotlight-border: rgba(255, 255, 255, 0.12);
+  --theme-spotlight-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --theme-spotlight-hover-border: rgba(96, 182, 255, 0.55);
+  --theme-spotlight-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
 
 html {
   scroll-behavior: smooth;
@@ -275,6 +340,7 @@ body {
 
 .hero-enter-title {
   animation-delay: 100ms;
+  animation-fill-mode: backwards;
 }
 
 .hero-enter-copy {

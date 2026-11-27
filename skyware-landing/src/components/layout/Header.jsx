@@ -4,10 +4,16 @@ import { siteConfig } from "../../config/site";
 import { navigationItems } from "../../data/navigation";
 import Button from "../ui/Button";
 import Logo from "./Logo";
+import ThemeSwitch from "../ui/ThemeSwitch";
 import useScrolledHeader from "./useScrolledHeader";
 import "./HeaderSurface.css";
 
 const HOME_PATH = "/";
+
+// R2: el CTA de la cabecera usa un nombre propio. El pie conserva el label
+// global de `siteConfig.whatsapp`; aquí solo se elige texto y nombre accesible.
+const HEADER_CTA_LABEL = "whatsapp";
+const HEADER_CTA_ARIA_LABEL = "Escríbeme por WhatsApp con Skyware";
 
 /**
  * Compara rutas ignorando la barra final. Las rutas se declaran en
@@ -94,12 +100,13 @@ export default function Header({ currentPath = HOME_PATH }) {
           )}
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden lg:flex lg:items-center lg:gap-3">
+          <ThemeSwitch />
           <Button
             href={siteConfig.whatsapp.url}
-            ariaLabel={siteConfig.whatsapp.ariaLabel}
+            ariaLabel={HEADER_CTA_ARIA_LABEL}
           >
-            {siteConfig.whatsapp.label}
+            {HEADER_CTA_LABEL}
           </Button>
         </div>
 
@@ -136,13 +143,16 @@ export default function Header({ currentPath = HOME_PATH }) {
                   () => setIsOpen(false),
                 ),
               )}
-              <Button
-                href={siteConfig.whatsapp.url}
-                ariaLabel={siteConfig.whatsapp.ariaLabel}
-                className="mt-2 w-full"
-              >
-                {siteConfig.whatsapp.label}
-              </Button>
+              <div className="mt-2 flex items-center gap-3">
+                <ThemeSwitch />
+                <Button
+                  href={siteConfig.whatsapp.url}
+                  ariaLabel={HEADER_CTA_ARIA_LABEL}
+                  className="min-w-0 flex-1"
+                >
+                  {HEADER_CTA_LABEL}
+                </Button>
+              </div>
             </div>
           </div>
         </div>

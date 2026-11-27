@@ -1,6 +1,7 @@
 import { StrictMode, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { siteConfig } from "./config/site";
+import { initTheme } from "./theme";
 import "./styles/globals.css";
 
 function toCssVariableName(key) {
@@ -27,6 +28,7 @@ export function startApp(Page) {
     throw new Error("No se encontró el contenedor #root para montar la página.");
   }
 
+  initTheme();
   applyBrandColors(siteConfig.colors);
 
   createRoot(container).render(

@@ -14,7 +14,9 @@ export default function Hero() {
   const heroRef = useRef(null);
   const isCompactViewport = useMediaQuery("(max-width: 767px)");
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const isDepthStatic = isCompactViewport || prefersReducedMotion;
+  // El movimiento reducido es la única causa de reposo: en móvil los efectos
+  // siguen activos (sin seguimiento de puntero táctil en los componentes).
+  const isDepthStatic = prefersReducedMotion;
   const { isSticky, isCovered } = useStickyHero(heroRef, {
     enabled: !isCompactViewport && !prefersReducedMotion,
   });
