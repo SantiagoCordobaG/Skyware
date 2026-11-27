@@ -5,7 +5,7 @@ import Button from "../ui/Button";
 
 export default function FinalCTA() {
   return (
-    <section id="contacto" className="bg-white px-5 py-20 lg:px-8">
+    <section id="contacto" className="bg-[var(--theme-page)] px-5 py-20 lg:px-8">
       <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[var(--color-skyware-blue-dark)] p-8 text-center text-white shadow-2xl shadow-blue-900/20 lg:p-16">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10">
           <LogoMark className="h-10 w-12 shrink-0" />

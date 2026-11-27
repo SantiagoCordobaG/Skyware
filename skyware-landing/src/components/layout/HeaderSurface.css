@@ -21,10 +21,10 @@
  */
 
 .site-header {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-bottom-color: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 14px 34px -28px rgba(10, 29, 61, 0.55);
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  background-color: var(--theme-header-surface);
+  border-bottom-color: var(--theme-header-border);
+  box-shadow: var(--theme-header-shadow);
+  color: var(--theme-header-ink);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   transition:
@@ -37,12 +37,12 @@
 /* --- Inicio: desplazado o menú abierto ---------------------------------- */
 .site-header[data-surface="home"][data-scrolled="true"],
 .site-header[data-surface="home"][data-menu-open="true"] {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-bottom-color: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 14px 34px -28px rgba(10, 29, 61, 0.55);
+  background-color: var(--theme-header-surface);
+  border-bottom-color: var(--theme-header-border);
+  box-shadow: var(--theme-header-shadow);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  color: var(--theme-header-ink);
 }
 
 /* Inicio: único estado transparente, arriba del todo y con el menú cerrado. */
@@ -52,77 +52,77 @@
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  color: #ffffff;
+  color: var(--theme-header-top-ink);
 }
 
-/* --- Páginas internas: superficie clara opaca desde arriba -------------- */
+/* --- Páginas internas: superficie opaca desde arriba -------------------- */
 .site-header[data-surface="internal"] {
-  background-color: #ffffff;
-  border-bottom-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 12px 30px -26px rgba(10, 29, 61, 0.5);
+  background-color: var(--theme-header-surface);
+  border-bottom-color: var(--theme-header-border);
+  box-shadow: var(--theme-header-shadow);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  color: var(--theme-header-ink);
 }
 
 /* --- Marca -------------------------------------------------------------- */
 .site-header .site-header__brand-name {
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  color: var(--theme-header-ink);
   transition: color 180ms ease;
 }
 
 .site-header .site-header__brand-tagline {
-  color: var(--color-skyware-blue-primary, #1976ff);
+  color: var(--theme-accent);
   transition: color 180ms ease;
 }
 
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__brand-name {
-  color: #ffffff;
+  color: var(--theme-header-top-ink);
 }
 
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__brand-tagline {
-  color: var(--color-skyware-sky-blue, #60b6ff);
+  color: var(--theme-header-top-tagline);
 }
 
 .site-header[data-surface="internal"] .site-header__brand-tagline {
-  color: var(--color-skyware-blue-medium, #0d47a1);
+  color: var(--theme-accent);
 }
 
 /* --- Enlaces de escritorio --------------------------------------------- */
 .site-header .site-header__nav-link {
-  color: var(--color-skyware-text-dark, #0f172a);
+  color: var(--theme-header-ink);
   transition: color 180ms ease;
 }
 
 .site-header .site-header__nav-link:hover,
 .site-header .site-header__nav-link:focus-visible {
-  color: var(--color-skyware-blue-primary, #1976ff);
+  color: var(--theme-accent);
 }
 
 .site-header[data-surface="internal"] .site-header__nav-link {
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  color: var(--theme-header-ink);
 }
 
-/* Sobre blanco, el azul medio mantiene el contraste del texto pequeño. */
+/* Sobre el fondo de página, el acento mantiene el contraste del texto pequeño. */
 .site-header[data-surface="internal"] .site-header__nav-link:hover,
 .site-header[data-surface="internal"] .site-header__nav-link:focus-visible {
-  color: var(--color-skyware-blue-medium, #0d47a1);
+  color: var(--theme-accent);
 }
 
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--theme-header-top-nav);
 }
 
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link:hover,
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link:focus-visible {
-  color: var(--color-skyware-sky-blue, #60b6ff);
+  color: var(--theme-header-top-nav-hover);
 }
 
 /* --- Página actual ------------------------------------------------------ */
 /* El subrayado de .nav-link::after (globals.css) queda fijo, con más grosor:
    la marca no depende solo del color. */
 .site-header .site-header__nav-link[aria-current="page"] {
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  color: var(--theme-header-ink);
   font-weight: 600;
 }
 
@@ -134,14 +134,14 @@
 }
 
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__nav-link[aria-current="page"] {
-  color: #ffffff;
+  color: var(--theme-header-top-ink);
 }
 
 /* --- Botón de menú móvil ----------------------------------------------- */
 .site-header .site-header__menu-toggle {
-  background-color: rgba(255, 255, 255, 0.92);
-  border-color: rgba(15, 23, 42, 0.14);
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  background-color: var(--theme-header-toggle-bg);
+  border-color: var(--theme-header-toggle-border);
+  color: var(--theme-header-toggle-ink);
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -149,29 +149,29 @@
 }
 
 .site-header .site-header__menu-toggle:hover {
-  background-color: #ffffff;
-  border-color: rgba(25, 118, 255, 0.45);
+  background-color: var(--theme-header-toggle-hover-bg);
+  border-color: var(--theme-header-toggle-hover-border);
 }
 
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__menu-toggle {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.4);
-  color: #ffffff;
+  background-color: var(--theme-header-toggle-bg);
+  border-color: var(--theme-header-toggle-border);
+  color: var(--theme-header-toggle-ink);
 }
 
 .site-header[data-surface="home"][data-scrolled="false"][data-menu-open="false"] .site-header__menu-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.6);
+  background-color: var(--theme-header-toggle-hover-bg);
+  border-color: var(--theme-header-toggle-hover-border);
 }
 
 /* --- Panel móvil desplegable ------------------------------------------ */
 .site-header .site-header__menu-panel {
-  background-color: #ffffff;
-  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background-color: var(--theme-header-panel);
+  border-top: 1px solid var(--theme-header-panel-border);
 }
 
 .site-header .site-header__menu-link {
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  color: var(--theme-header-ink);
   transition:
     background-color 180ms ease,
     color 180ms ease;
@@ -179,14 +179,14 @@
 
 .site-header .site-header__menu-link:hover,
 .site-header .site-header__menu-link:focus-visible {
-  background-color: var(--color-skyware-sky-blue-light, #d6e8ff);
-  color: var(--color-skyware-blue-medium, #0d47a1);
+  background-color: var(--theme-menu-hover-bg);
+  color: var(--theme-menu-hover-ink);
 }
 
 /* Página actual en el menú móvil: fondo teñido y peso mayor, no solo color. */
 .site-header .site-header__menu-link[aria-current="page"] {
-  background-color: var(--color-skyware-sky-blue-light, #d6e8ff);
-  color: var(--color-skyware-blue-dark, #0a1d3d);
+  background-color: var(--theme-menu-current-bg);
+  color: var(--theme-menu-current-ink);
   font-weight: 600;
 }
 

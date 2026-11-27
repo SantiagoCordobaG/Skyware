@@ -43,7 +43,7 @@ export default function Hero() {
       onFocusCapture={revealHeroOnFocus}
       data-sticky-hero={isSticky ? "true" : "false"}
       data-hero-covered={isCovered ? "true" : "false"}
-      className={`${isSticky ? "sticky top-0" : "relative"} ${isCovered ? "-translate-y-full" : ""} isolate flex min-h-svh flex-col justify-center overflow-hidden bg-[#0a1d3d] py-32 text-white`}
+      className={`${isSticky ? "sticky top-0" : "relative"} ${isCovered ? "-translate-y-full" : ""} isolate flex min-h-svh flex-col justify-center overflow-hidden bg-[var(--theme-hero-bg)] py-32 text-[var(--theme-hero-ink)]`}
     >
       <div
         aria-hidden="true"
@@ -56,9 +56,9 @@ export default function Hero() {
           staticMode={isDepthStatic}
           cellSize={60}
           color="#1976ff"
-          gridColor="#60b6ff"
-          gridOpacity={0.12}
-          fillOpacity={0.06}
+          gridColor="#1976ff"
+          gridOpacity={0.16}
+          fillOpacity={0.05}
           spotlight={0.6}
           clickPulse
           ambient={0}
@@ -69,14 +69,14 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="hero-enter hero-enter-brand type-display text-[0.8rem] uppercase tracking-[0.28em] text-blue-100">
+          <p className="hero-enter hero-enter-brand type-display text-[0.8rem] uppercase tracking-[0.28em] text-[var(--theme-hero-brand)]">
             {siteConfig.name}
           </p>
 
           <h1
             id="hero-title"
             aria-label={heroContent.title.replace(/\n/g, " ")}
-            className="hero-title type-display hero-enter hero-enter-title mx-auto mt-7 text-white"
+            className="hero-title type-display hero-enter hero-enter-title mx-auto mt-7 text-[var(--theme-hero-ink)]"
           >
             <span aria-hidden="true" className="hero-title-line">
               {heroTitleLead}
@@ -93,8 +93,8 @@ export default function Hero() {
                 autoOrbit
                 orbitSpeed={0.35}
                 pointerTracking
-                faceColor="#e0f2fe"
-                depthColor="#1976ff"
+                faceColor="var(--theme-hero-depth-face)"
+                depthColor="var(--theme-hero-depth-layer)"
                 shadow
                 intro
                 fontSize="inherit"
@@ -105,7 +105,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="hero-enter hero-enter-copy mx-auto mt-6 max-w-2xl text-lg leading-8 text-blue-100">
+          <p className="hero-enter hero-enter-copy mx-auto mt-6 max-w-2xl text-lg leading-8 text-[var(--theme-hero-muted)]">
             {heroContent.subtitle}
           </p>
 

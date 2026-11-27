@@ -63,7 +63,7 @@ export default function PageLayout({
       <Header currentPath={currentPath} />
       <main
         id="contenido"
-        className={`min-h-screen bg-white font-sans text-slate-950 ${
+        className={`min-h-screen bg-[var(--theme-page)] font-sans text-[var(--theme-ink)] ${
           isHome ? "" : "page-shell pt-20"
         }`}
       >

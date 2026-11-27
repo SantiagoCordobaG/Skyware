@@ -93,16 +93,16 @@ export default function Logo({ showTagline = true }) {
   return (
     <a
       href="/"
-      className="flex items-center gap-2 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-100"
+      className="flex items-center gap-2 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[var(--theme-focus)] focus:ring-offset-2 focus:ring-offset-[var(--theme-page)]"
       aria-label={`${siteConfig.name} inicio`}
     >
       <LogoMark />
       <div className="leading-none">
-        <span className="site-header__brand-name block text-2xl font-black tracking-tight text-[var(--color-skyware-blue-dark)]">
+        <span className="site-header__brand-name block text-2xl font-black tracking-tight text-[var(--theme-ink)]">
           {siteConfig.name}
         </span>
         {showTagline ? (
-          <span className="site-header__brand-tagline mt-1 block text-[9px] font-bold uppercase tracking-[0.28em] text-blue-600 lg:hidden xl:block">
+          <span className="site-header__brand-tagline mt-1 block text-[9px] font-bold uppercase tracking-[0.28em] text-[var(--theme-accent)] lg:hidden xl:block">
             {siteConfig.tagline}
           </span>
         ) : null}

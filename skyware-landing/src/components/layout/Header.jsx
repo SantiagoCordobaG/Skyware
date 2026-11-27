@@ -89,7 +89,7 @@ export default function Header({ currentPath = HOME_PATH }) {
           {navigationItems.map((item) =>
             renderMenuItem(
               item,
-              "site-header__nav-link nav-link rounded-lg text-sm font-medium text-slate-700 transition-colors duration-150 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200 focus-visible:ring-offset-2",
+              "site-header__nav-link nav-link rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--theme-page)]",
             ),
           )}
         </div>
@@ -107,7 +107,7 @@ export default function Header({ currentPath = HOME_PATH }) {
           type="button"
           ref={menuToggleRef}
           onClick={() => setIsOpen((current) => !current)}
-          className="site-header__menu-toggle inline-flex h-11 w-11 items-center justify-center rounded-lg border transition duration-150 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100 lg:hidden"
+          className="site-header__menu-toggle inline-flex h-11 w-11 items-center justify-center rounded-lg border transition duration-150 focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--theme-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--theme-page)] lg:hidden"
           aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
@@ -132,7 +132,7 @@ export default function Header({ currentPath = HOME_PATH }) {
               {navigationItems.map((item) =>
                 renderMenuItem(
                   item,
-                  "site-header__menu-link rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-100",
+                  "site-header__menu-link rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--theme-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--theme-page)]",
                   () => setIsOpen(false),
                 ),
               )}

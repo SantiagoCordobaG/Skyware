@@ -6,7 +6,7 @@ export default function Card({
 }) {
   return (
     <Component
-      className={`rounded-[2rem] border border-slate-100 bg-white p-6 shadow-sm ${className}`}
+      className={`rounded-[2rem] border border-[var(--theme-line)] bg-[var(--theme-surface)] p-6 shadow-sm ${className}`}
       {...props}
     >
       {children}

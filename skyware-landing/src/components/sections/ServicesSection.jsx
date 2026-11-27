@@ -239,7 +239,7 @@ export default function ServicesSection() {
   return (
     <section
       id="servicios"
-      className="bg-gradient-to-b from-white to-[var(--color-skyware-surface-light)] py-20"
+      className="bg-gradient-to-b from-[var(--theme-page)] to-[var(--theme-surface-muted)] py-20"
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeader
@@ -301,13 +301,13 @@ export default function ServicesSection() {
                       className="w-[min(85vw,24rem)] shrink-0 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/5 sm:w-[22rem] lg:w-[24rem]"
                       role="listitem"
                     >
-                      <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+                      <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--theme-badge-bg)] text-[var(--theme-badge-ink)]">
                         <Icon className="h-6 w-6" aria-hidden="true" />
                       </div>
-                      <h3 className="type-display text-xl text-slate-950">
+                      <h3 className="type-display text-xl text-[var(--theme-ink)]">
                         {service.title}
                       </h3>
-                      <p className="mt-3 leading-7 text-slate-600">
+                      <p className="mt-3 leading-7 text-[var(--theme-ink-muted)]">
                         {service.description}
                       </p>
                     </Card>

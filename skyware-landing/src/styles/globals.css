@@ -59,12 +59,126 @@
   --color-skyware-text-muted: #64748b;
   --color-skyware-white: #ffffff;
 
-  color: var(--color-skyware-text-dark);
-  background: var(--color-skyware-white);
+  /* Roles semánticos: el claro es el valor de respaldo. */
+  --theme-page: #ffffff;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #f5f9ff;
+  --theme-surface-raised: rgba(255, 255, 255, 0.86);
+  --theme-ink: #0f172a;
+  --theme-ink-muted: #5b6b80;
+  --theme-line: #e5eaf2;
+  --theme-control-border: #1976ff;
+  --theme-control-bg: #ffffff;
+  --theme-control-ink: #0f172a;
+  --theme-accent: #1d4ed8;
+  --theme-accent-icon: #2563eb;
+  --theme-badge-bg: #eff6ff;
+  --theme-badge-border: #dbeafe;
+  --theme-badge-ink: #1d4ed8;
+  --theme-cta: #1466e0;
+  --theme-cta-hover: #0f63dd;
+  --theme-cta-ink: #ffffff;
+  --theme-focus: #0d47a1;
+  --theme-selection-bg: #d6e8ff;
+  --theme-selection-ink: #0a1d3d;
+  --theme-step: #3b82f6;
+  --theme-header-surface: rgba(255, 255, 255, 0.95);
+  --theme-header-border: rgba(15, 23, 42, 0.08);
+  --theme-header-shadow: 0 14px 34px -28px rgba(10, 29, 61, 0.55);
+  --theme-header-ink: #0a1d3d;
+  --theme-header-top-ink: #0a1d3d;
+  --theme-header-top-nav: #0f172a;
+  --theme-header-top-nav-hover: #0d47a1;
+  --theme-header-top-tagline: #0d47a1;
+  --theme-header-toggle-bg: rgba(255, 255, 255, 0.75);
+  --theme-header-toggle-border: rgba(10, 29, 61, 0.18);
+  --theme-header-toggle-ink: #0a1d3d;
+  --theme-header-toggle-hover-bg: #ffffff;
+  --theme-header-toggle-hover-border: rgba(25, 118, 255, 0.55);
+  --theme-header-panel: #ffffff;
+  --theme-header-panel-border: rgba(15, 23, 42, 0.08);
+  --theme-menu-hover-bg: #d6e8ff;
+  --theme-menu-hover-ink: #0d47a1;
+  --theme-menu-current-bg: #e6f0ff;
+  --theme-menu-current-ink: #0a1d3d;
+  --theme-hero-bg: #eef4ff;
+  --theme-hero-ink: #0a1d3d;
+  --theme-hero-muted: #334155;
+  --theme-hero-brand: #0d47a1;
+  --theme-hero-depth-face: #0a1d3d;
+  --theme-hero-depth-layer: #1976ff;
+  --theme-spotlight-bg: rgba(255, 255, 255, 0.86);
+  --theme-spotlight-border: rgba(226, 232, 240, 0.9);
+  --theme-spotlight-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --theme-spotlight-hover-border: rgba(25, 118, 255, 0.6);
+  --theme-spotlight-hover-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+
+  color-scheme: light;
+  color: var(--theme-ink);
+  background: var(--theme-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme-page: #121316;
+    --theme-surface: #171a21;
+    --theme-surface-muted: #15181e;
+    --theme-surface-raised: rgba(23, 26, 33, 0.92);
+    --theme-ink: #e8eef8;
+    --theme-ink-muted: #a7b2c4;
+    --theme-line: #2a2f38;
+    --theme-control-border: #ffffff;
+    --theme-control-bg: #ffffff;
+    --theme-control-ink: #0f172a;
+    --theme-accent: #a9d2ff;
+    --theme-accent-icon: #60b6ff;
+    --theme-badge-bg: rgba(25, 118, 255, 0.16);
+    --theme-badge-border: rgba(96, 182, 255, 0.32);
+    --theme-badge-ink: #a9d2ff;
+    --theme-cta: #1466e0;
+    --theme-cta-hover: #0f63dd;
+    --theme-cta-ink: #ffffff;
+    --theme-focus: #8ec5ff;
+    --theme-selection-bg: #1d4ed8;
+    --theme-selection-ink: #ffffff;
+    --theme-step: #60b6ff;
+    --theme-header-surface: rgba(18, 19, 22, 0.95);
+    --theme-header-border: rgba(255, 255, 255, 0.12);
+    --theme-header-shadow: 0 14px 34px -28px rgba(0, 0, 0, 0.85);
+    --theme-header-ink: #e8eef8;
+    --theme-header-top-ink: #ffffff;
+    --theme-header-top-nav: rgba(255, 255, 255, 0.92);
+    --theme-header-top-nav-hover: #60b6ff;
+    --theme-header-top-tagline: #60b6ff;
+    --theme-header-toggle-bg: rgba(255, 255, 255, 0.12);
+    --theme-header-toggle-border: rgba(255, 255, 255, 0.4);
+    --theme-header-toggle-ink: #ffffff;
+    --theme-header-toggle-hover-bg: rgba(255, 255, 255, 0.2);
+    --theme-header-toggle-hover-border: rgba(255, 255, 255, 0.6);
+    --theme-header-panel: #171a21;
+    --theme-header-panel-border: rgba(255, 255, 255, 0.12);
+    --theme-menu-hover-bg: rgba(25, 118, 255, 0.2);
+    --theme-menu-hover-ink: #bfe0ff;
+    --theme-menu-current-bg: rgba(25, 118, 255, 0.26);
+    --theme-menu-current-ink: #e8eef8;
+    --theme-hero-bg: #121316;
+    --theme-hero-ink: #ffffff;
+    --theme-hero-muted: #bfdbfe;
+    --theme-hero-brand: #dbeafe;
+    --theme-hero-depth-face: #e0f2fe;
+    --theme-hero-depth-layer: #1976ff;
+    --theme-spotlight-bg: rgba(23, 26, 33, 0.92);
+    --theme-spotlight-border: rgba(255, 255, 255, 0.12);
+    --theme-spotlight-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --theme-spotlight-hover-border: rgba(96, 182, 255, 0.55);
+    --theme-spotlight-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+    color-scheme: dark;
+  }
 }
 
 html {
@@ -75,6 +189,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--theme-page);
+  color: var(--theme-ink);
   font-family: var(--font-sans);
   font-optical-sizing: auto;
   text-wrap: pretty;
@@ -130,7 +246,7 @@ body {
 
 /* --- Hero: fondo y entrada ---------------------------------------------- */
 .hero-backdrop {
-  background: #121316;
+  background: var(--theme-hero-bg);
 }
 
 /* Entrada única del hero: grupos escalonados, sin repetición ni scroll. */
@@ -237,8 +353,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-skyware-sky-blue-light);
-  color: var(--color-skyware-blue-dark);
+  background: var(--theme-selection-bg);
+  color: var(--theme-selection-ink);
 }
 
 .spotlight-card {
@@ -248,10 +364,10 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  border: 1px solid var(--theme-spotlight-border);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  background: var(--theme-spotlight-bg);
+  box-shadow: var(--theme-spotlight-shadow);
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
@@ -294,8 +410,8 @@ body {
 }
 
 .spotlight-card:hover {
-  border-color: rgba(96, 182, 255, 0.6);
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  border-color: var(--theme-spotlight-hover-border);
+  box-shadow: var(--theme-spotlight-hover-shadow);
   transform: translateY(-2px);
 }
 
@@ -314,4 +430,34 @@ body {
 
 .carousel-scrollbar-hidden::-webkit-scrollbar {
   display: none;
+}
+
+/* --- Foco en controles con overflow oculto ------------------------------
+   El anillo externo de Tailwind queda recortado por `overflow-hidden` en la
+   tarjeta de FAQ y en el enlace de imagen. Este outline se pinta dentro del
+   control, por encima de sus hijos, y conserva un color de sistema cuando el
+   navegador usa forced-colors. Sin `outline: none` en el estado base, el
+   indicador nativo sigue disponible como respaldo.
+   ---------------------------------------------------------------------- */
+.focus-ring-inset:focus-visible {
+  outline: 3px solid var(--theme-focus);
+  outline-offset: -3px;
+}
+
+/* El enlace de proyecto tiene una imagen a sangre: un ::after por encima del
+   contenido garantiza que el indicador no quede detrás de la imagen. */
+.project-media:focus-visible {
+  outline: 3px solid var(--theme-focus);
+  outline-offset: -3px;
+}
+
+.project-media:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 3px solid var(--theme-focus);
+  outline: 2px solid var(--theme-page);
+  outline-offset: -5px;
+  pointer-events: none;
 }

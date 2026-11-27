@@ -7,7 +7,7 @@ import SectionHeader from "../ui/SectionHeader";
 
 export default function HostingSection() {
   return (
-    <section id="hosting" className="bg-[var(--color-skyware-surface-light)] py-20">
+    <section id="hosting" className="bg-[var(--theme-surface-muted)] py-20">
       <div className="mx-auto max-w-5xl px-5 lg:px-8">
         <SectionHeader
           badge={hostingIntro.badge}
@@ -84,8 +84,8 @@ export default function HostingSection() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm leading-7 text-slate-700">
-          <h3 className="font-bold text-slate-950">Condiciones</h3>
+        <div className="mt-8 rounded-2xl border border-[var(--theme-badge-border)] bg-[var(--theme-badge-bg)] p-5 text-sm leading-7 text-[var(--theme-ink-muted)]">
+          <h3 className="font-bold text-[var(--theme-ink)]">Condiciones</h3>
           <ul className="mt-2 grid list-disc gap-1 pl-5">
             {hostingConditions.map((condition) => (
               <li key={condition}>{condition}</li>

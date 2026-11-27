@@ -16,12 +16,12 @@ export default function SectionHeader({
     >
       {badge && <SectionBadge>{badge}</SectionBadge>}
       <h2
-        className={`type-display text-3xl text-slate-950 sm:text-5xl ${titleClassName}`}
+        className={`type-display text-3xl text-[var(--theme-ink)] sm:text-5xl ${titleClassName}`}
       >
         {title}
       </h2>
       {description && (
-        <p className="mt-5 text-lg text-slate-600">{description}</p>
+        <p className="mt-5 text-lg text-[var(--theme-ink-muted)]">{description}</p>
       )}
     </div>
   );

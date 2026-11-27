@@ -8,7 +8,7 @@ export default function PlansSection() {
   return (
     <section
       id="planes"
-      className="bg-gradient-to-b from-[var(--color-skyware-surface-light)] to-white py-20"
+      className="bg-gradient-to-b from-[var(--theme-surface-muted)] to-[var(--theme-page)] py-20"
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeader
@@ -23,21 +23,21 @@ export default function PlansSection() {
               key={plan.name}
               className={`relative flex h-full flex-col rounded-[2rem] border p-7 shadow-sm ${
                 plan.featured
-                  ? "border-blue-200 bg-[var(--color-skyware-blue-dark)] text-white shadow-2xl shadow-blue-900/10"
-                  : "border-slate-100 bg-white text-slate-950"
+                  ? "border-[var(--theme-badge-border)] bg-[var(--color-skyware-blue-dark)] text-white shadow-2xl shadow-blue-900/10"
+                  : "border-[var(--theme-line)] bg-[var(--theme-surface)] text-[var(--theme-ink)]"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="type-display text-2xl">{plan.name}</h3>
                 {plan.featured && (
-                  <span className="rounded-full bg-[var(--color-skyware-blue-primary)] px-3 py-1 text-xs font-black text-white">
+                  <span className="rounded-full bg-[var(--theme-cta)] px-3 py-1 text-xs font-black text-[var(--theme-cta-ink)]">
                     {plan.featuredLabel}
                   </span>
                 )}
               </div>
               <p
                 className={`mt-2 text-sm font-semibold ${
-                  plan.featured ? "text-blue-100" : "text-slate-600"
+                  plan.featured ? "text-blue-100" : "text-[var(--theme-ink-muted)]"
                 }`}
               >
                 {plan.subtitle}
@@ -48,7 +48,7 @@ export default function PlansSection() {
                 </p>
                 <p
                   className={`mt-1 text-sm font-semibold ${
-                    plan.featured ? "text-blue-100" : "text-slate-600"
+                    plan.featured ? "text-blue-100" : "text-[var(--theme-ink-muted)]"
                   }`}
                 >
                   {plan.priceNote}
@@ -64,7 +64,7 @@ export default function PlansSection() {
                       className={`h-5 w-5 shrink-0 ${
                         plan.featured
                           ? "text-[var(--color-skyware-sky-blue)]"
-                          : "text-blue-600"
+                          : "text-[var(--theme-accent-icon)]"
                       }`}
                       aria-hidden="true"
                     />
@@ -83,7 +83,7 @@ export default function PlansSection() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white/70 p-5 text-sm leading-7 text-slate-600">
+        <div className="mt-8 rounded-2xl border border-[var(--theme-line)] bg-[var(--theme-surface-raised)] p-5 text-sm leading-7 text-[var(--theme-ink-muted)]">
           <p>{plansScope.alcance}</p>
           <p className="mt-2">{plansScope.servicios}</p>
         </div>

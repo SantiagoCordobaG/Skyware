@@ -6,7 +6,7 @@ import { Spotlight, SpotlightCard } from "../ui/Spotlight";
 
 export default function SocialProofSection() {
   return (
-    <section id="proyectos" className="bg-[var(--color-skyware-surface-light)] py-20">
+    <section id="proyectos" className="bg-[var(--theme-surface-muted)] py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeader
           badge={socialProofContent.badge}
@@ -23,7 +23,7 @@ export default function SocialProofSection() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Ver página de ${project.name}`}
-                  className="group relative block aspect-[16/10] overflow-hidden bg-slate-950 focus:outline-none focus:ring-4 focus:ring-blue-100"
+                  className="project-media group relative block aspect-[16/10] overflow-hidden bg-slate-950"
                 >
                   <img
                     src={project.image}
@@ -42,22 +42,22 @@ export default function SocialProofSection() {
                 </a>
 
                 <div className="flex flex-1 flex-col p-7 text-left md:p-9">
-                  <div className="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-2">
+                  <div className="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[var(--theme-badge-ink)]">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[var(--theme-badge-bg)] px-3 py-2">
                       <Sparkles className="h-4 w-4" aria-hidden="true" />
                       {project.type}
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-3 py-2 text-slate-600">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[var(--theme-surface)] px-3 py-2 text-[var(--theme-ink-muted)]">
                       <MapPin className="h-4 w-4" aria-hidden="true" />
                       {project.location}
                     </span>
                   </div>
 
                   <div className="mt-7">
-                    <h3 className="type-display min-h-[5.5rem] text-3xl text-slate-950 sm:text-4xl">
+                    <h3 className="type-display min-h-[5.5rem] text-3xl text-[var(--theme-ink)] sm:text-4xl">
                       {project.title}
                     </h3>
-                    <p className="mt-4 min-h-[8rem] leading-8 text-slate-600">
+                    <p className="mt-4 min-h-[8rem] leading-8 text-[var(--theme-ink-muted)]">
                       {project.description}
                     </p>
                   </div>
@@ -66,7 +66,7 @@ export default function SocialProofSection() {
                     {project.highlights.map((highlight) => (
                       <span
                         key={highlight}
-                        className="rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-bold text-slate-700"
+                        className="rounded-full border border-[var(--theme-line)] bg-[var(--theme-surface)] px-4 py-2 text-sm font-bold text-[var(--theme-ink)]"
                       >
                         {highlight}
                       </span>

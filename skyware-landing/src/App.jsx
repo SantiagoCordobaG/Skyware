@@ -11,7 +11,7 @@ export default function SkywareLandingPage() {
   return (
     <PageLayout currentPath="/">
       <Hero />
-      <div className="landing-content relative z-10 bg-white">
+      <div className="landing-content relative z-10 bg-[var(--theme-page)]">
         <ServicesSection />
         <ProcessSection />
         <SocialProofSection />
