@@ -124,6 +124,8 @@ export default function ServicesSection() {
     syncReducedMotionPreference();
     reducedMotionQuery.addEventListener("change", syncReducedMotionPreference);
 
+    let pendingScroll = 0;
+
     function animate(timestamp) {
       const currentScroller = scrollerRef.current;
 
@@ -143,7 +145,13 @@ export default function ServicesSection() {
 
       const delta = timestamp - lastFrameTimeRef.current;
       lastFrameTimeRef.current = timestamp;
-      currentScroller.scrollLeft += delta * AUTO_SCROLL_SPEED;
+      // Keep fractional movement on devices that round scrollLeft to whole pixels.
+      pendingScroll += delta * AUTO_SCROLL_SPEED;
+      const step = Math.floor(pendingScroll);
+      if (step > 0) {
+        currentScroller.scrollLeft += step;
+        pendingScroll -= step;
+      }
       normalizeScrollPosition(currentScroller, trackRef.current);
       animationFrameRef.current = window.requestAnimationFrame(animate);
     }
@@ -228,11 +236,16 @@ export default function ServicesSection() {
     }
 
     event.preventDefault();
+    pauseReasonsRef.current.focus = true;
     pauseForManualInteraction(pauseReasonsRef, resumeTimeoutRef);
     scroller.scrollBy({
       left: event.key === "ArrowRight" ? 320 : -320,
       behavior: "smooth",
     });
+    scheduleAutoplayResume(pauseReasonsRef, resumeTimeoutRef);
+  };
+
+  const handleTouchRelease = () => {
     scheduleAutoplayResume(pauseReasonsRef, resumeTimeoutRef);
   };
 
@@ -251,21 +264,26 @@ export default function ServicesSection() {
         <div className="relative mt-12">
           <div
             ref={scrollerRef}
-            className={`carousel-scrollbar-hidden overflow-x-auto pb-4 touch-pan-y ${
+            className={`carousel-scrollbar-hidden overflow-x-auto pb-4 ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
             onBlurCapture={() => {
               pauseReasonsRef.current.focus = false;
             }}
-            onFocusCapture={() => {
-              pauseReasonsRef.current.focus = true;
+            onFocusCapture={(event) => {
+              pauseReasonsRef.current.focus =
+                event.currentTarget.matches(":focus-visible");
             }}
             onKeyDown={handleKeyDown}
-            onMouseEnter={() => {
-              pauseReasonsRef.current.hover = true;
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") {
+                pauseReasonsRef.current.hover = true;
+              }
             }}
-            onMouseLeave={() => {
-              pauseReasonsRef.current.hover = false;
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") {
+                pauseReasonsRef.current.hover = false;
+              }
             }}
             onPointerCancel={handlePointerRelease}
             onPointerDown={handlePointerDown}
@@ -274,9 +292,8 @@ export default function ServicesSection() {
             onScroll={() => {
               normalizeScrollPosition(scrollerRef.current, trackRef.current);
             }}
-            onTouchEnd={() => {
-              scheduleAutoplayResume(pauseReasonsRef, resumeTimeoutRef);
-            }}
+            onTouchCancel={handleTouchRelease}
+            onTouchEnd={handleTouchRelease}
             onTouchStart={() => {
               pauseForManualInteraction(pauseReasonsRef, resumeTimeoutRef);
             }}
