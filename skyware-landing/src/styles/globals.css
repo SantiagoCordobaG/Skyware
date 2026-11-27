@@ -500,30 +500,12 @@ body {
 
 /* --- Foco en controles con overflow oculto ------------------------------
    El anillo externo de Tailwind queda recortado por `overflow-hidden` en la
-   tarjeta de FAQ y en el enlace de imagen. Este outline se pinta dentro del
-   control, por encima de sus hijos, y conserva un color de sistema cuando el
-   navegador usa forced-colors. Sin `outline: none` en el estado base, el
-   indicador nativo sigue disponible como respaldo.
+   tarjeta de FAQ. Este outline se pinta dentro del control, por encima de sus
+   hijos, y conserva un color de sistema cuando el navegador usa
+   forced-colors. Sin `outline: none` en el estado base, el indicador nativo
+   sigue disponible como respaldo.
    ---------------------------------------------------------------------- */
 .focus-ring-inset:focus-visible {
   outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
-}
-
-/* El enlace de proyecto tiene una imagen a sangre: un ::after por encima del
-   contenido garantiza que el indicador no quede detrás de la imagen. */
-.project-media:focus-visible {
-  outline: 3px solid var(--theme-focus);
-  outline-offset: -3px;
-}
-
-.project-media:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border: 3px solid var(--theme-focus);
-  outline: 2px solid var(--theme-page);
-  outline-offset: -5px;
-  pointer-events: none;
 }

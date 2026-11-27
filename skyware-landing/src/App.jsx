@@ -14,7 +14,7 @@ export default function SkywareLandingPage() {
       <div className="landing-content relative z-10 bg-[var(--theme-page)]">
         <ServicesSection />
         <ProcessSection />
-        <SocialProofSection />
+        <SocialProofSection projectsHref="/proyectos/#proyectos" />
         <PlansSection />
         <FAQSection />
         <FinalCTA />
