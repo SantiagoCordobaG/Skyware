@@ -15,3 +15,28 @@
 main:not(.page-shell) section[id] {
   scroll-margin-top: 6rem;
 }
+
+/*
+ * Entrada de las páginas internas: su primera sección ya está en el primer
+ * viewport, así que el reveal por scroll no la anima. Se aplica una entrada
+ * única equivalente (opacidad y desplazamiento corto) desde el HTML inicial,
+ * sin depender de JavaScript. Las secciones inferiores siguen usando el
+ * reveal al entrar en pantalla.
+ */
+@keyframes skyware-page-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-shell > section:first-of-type {
+    animation: skyware-page-reveal-in 1000ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+}

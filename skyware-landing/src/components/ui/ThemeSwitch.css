@@ -21,6 +21,10 @@
   color: var(--theme-ink);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  /* El arrastre horizontal cambia el tema; el vertical sigue siendo scroll. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .theme-switch:focus-visible {

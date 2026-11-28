@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import useScrollReveal from "../../hooks/useScrollReveal";
 import FloatingWhatsAppButton from "./FloatingWhatsAppButton";
 import Footer from "./Footer";
 import Header from "./Header";
 import "./PageLayout.css";
+import "./ScrollReveal.css";
 
 function scrollToHashTarget() {
   const { hash } = window.location;
@@ -51,6 +53,9 @@ export default function PageLayout({
   children,
 }) {
   const isHome = currentPath === "/";
+  const mainRef = useRef(null);
+
+  useScrollReveal(mainRef);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(scrollToHashTarget);
@@ -62,6 +67,7 @@ export default function PageLayout({
     <>
       <Header currentPath={currentPath} />
       <main
+        ref={mainRef}
         id="contenido"
         className={`min-h-screen bg-[var(--theme-page)] font-sans text-[var(--theme-ink)] ${
           isHome ? "" : "page-shell pt-20"

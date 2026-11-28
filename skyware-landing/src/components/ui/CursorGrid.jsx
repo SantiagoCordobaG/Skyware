@@ -339,6 +339,12 @@ const CursorGrid = ({
         setMode("static");
         return;
       }
+      // Sin IntersectionObserver no hay suspensión fuera de pantalla: se usa la
+      // rejilla CSS estática en lugar de crear contexto WebGL y RAF continuo.
+      if (typeof IntersectionObserver !== "function") {
+        setMode("static");
+        return;
+      }
 
       let gl = null;
       try {
